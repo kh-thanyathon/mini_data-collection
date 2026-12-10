@@ -1,4 +1,7 @@
+from datetime import timedelta
+
 from collector.config import YouTubeConfig
+from collector.timeutil import now, to_utc_rfc3339
 from collector.youtube import YouTubeCollector, classify_youtube, duration_seconds
 
 
@@ -17,7 +20,7 @@ def yt_error(reason):
 class FakeYouTube:
     """จำลอง 3 endpoint: search เจอ 2 คลิป, v0 ปิดคอมเมนต์, v1 มี 1 คอมเมนต์"""
     def get(self, url, params=None, headers=None):
-        pub = "2026-11-24T05:00:00Z"
+        pub = to_utc_rfc3339(now() - timedelta(hours=1))   # สัมพันธ์กับตอนนี้ -> test ไม่พังเมื่อเวลาผ่านไป
         if url.endswith("/search"):
             return Resp({"items": [{"id": {"videoId": v}, "snippet": {
                 "title": "t", "channelId": "c", "channelTitle": "ct", "publishedAt": pub}}

@@ -316,7 +316,6 @@ class YouTubeCollector:
 if __name__ == "__main__":
     from .alerts import Alerter
     s = YouTubeCollector(alerter=Alerter()).run_round()
-    s = YouTubeCollector().run_round()
 
     print({k: v for k, v in s.items() if k != "latency_min"})
     if s["latency_min"]:
